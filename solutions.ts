@@ -25,3 +25,10 @@ function processInput(value: string | number | boolean): string | number {
         }
     }
 }
+
+
+function formatCoordinate(coordinate: readonly [number, number, string]): string {
+  const [latitude, longitude, locationName] = coordinate;
+  
+  return `Location: ${locationName} (${latitude}, ${longitude})`;
+}
