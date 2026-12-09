@@ -1,3 +1,4 @@
+// Problem 1
 const multiplyValue = (value: number, multiplier?: number): number => {
     
     if (multiplier === undefined) {
@@ -10,6 +11,7 @@ const multiplyValue = (value: number, multiplier?: number): number => {
 }
 
 
+// Problem 2
 const processInput = (value: string | number | boolean): string | number => {
     if (typeof value === "string") {
         return value.trim().toLowerCase();
@@ -27,12 +29,14 @@ const processInput = (value: string | number | boolean): string | number => {
 }
 
 
+// Problem 3
 const formatCoordinate = (coordinate: readonly [number, number, string]): string => {
   const [latitude, longitude, locationName] = coordinate;
   
   return `Location: ${locationName} (${latitude}, ${longitude})`;
 }
 
+// Problem 4
 const concatenateArrays = <T> (...arrays: T[][]) => {
     const restult: T[] = [];
 
@@ -40,4 +44,22 @@ const concatenateArrays = <T> (...arrays: T[][]) => {
         restult.push(... arr);
     }
     return restult;
-};
+}
+
+// Problem 5
+interface Course {
+    title: string;
+    students: number;
+    isPublished: boolean;
+}
+
+const getPopularCourses = (
+    courses: Course[],
+    minStudents: number,
+): Course[] => {
+    const popularCourses = courses.filter((course) => {
+        return course.isPublished === true && course.students >= minStudents;
+    })
+
+    return popularCourses;
+}
